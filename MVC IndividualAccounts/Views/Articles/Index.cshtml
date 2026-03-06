@@ -1,0 +1,66 @@
+﻿@model IEnumerable<ArticleViewModel>
+
+@{
+    ViewData["Title"] = "Статьи блога";
+
+
+}
+
+
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>@ViewData["Title"]</h1>
+        @if (User.Identity.IsAuthenticated)
+        {
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Создать статью
+            </a>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            <p>Статей пока нет. @if (User.Identity.IsAuthenticated) { <text>Будьте первым, кто создаст статью!</text> }</p>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var article in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+						<div class="card-body">
+							<h5 class="card-title">@article.Title</h5>
+							<p class="card-text text-muted">
+								@if (!string.IsNullOrEmpty(article.Description))
+								{
+									@article.Description
+								}
+								else
+								{
+									<text>Описание отсутствует.</text>
+								}
+							</p>
+						</div>
+                        <div class="card-footer bg-transparent">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="bi bi-person"></i> @article.AuthorName
+                                </small>
+                                <small class="text-muted">
+                                    <i class="bi bi-calendar"></i> @article.PublicationDate.ToString("dd.MM.yyyy")
+                                </small>
+                            </div>
+                            <a asp-action="Details" asp-route-id="@article.Id" class="btn btn-sm btn-outline-primary mt-2 w-100">
+                                Читать далее
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
